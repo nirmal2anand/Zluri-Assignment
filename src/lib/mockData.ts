@@ -49,42 +49,42 @@ export const mockApps: App[] = [
   {
     id: '1',
     name: 'Slack',
-    description: 'Team communication and collaboration platform',
-    longDescription: 'Slack is a powerful team communication platform that brings all your team communications together in one place. It offers real-time messaging, file sharing, and integrations with hundreds of tools to streamline your workflow.',
+    description: 'Revolutionary team communication hub that transforms how teams collaborate and stay connected',
+    longDescription: 'Slack is the ultimate digital workspace that revolutionizes team communication. With intelligent message threading, powerful search capabilities, and seamless integrations with 2000+ apps, Slack transforms how teams collaborate. Features include real-time messaging, voice/video calls, file sharing, workflow automation, and AI-powered search to help teams work smarter, not harder.',
     logo: '💬',
     category: 'Communication',
     department: ['Engineering', 'HR', 'Sales', 'Marketing', 'Finance', 'Operations', 'Design'],
     rating: 4.8,
     usageCount: 1200,
     reviews: [
-      { id: '1', user: 'Sarah Chen', rating: 5, comment: 'Easy to use for collaboration across teams', date: '2024-01-15' },
-      { id: '2', user: 'Mike Johnson', rating: 4, comment: 'Great for staying connected with remote team', date: '2024-01-10' }
+      { id: '1', user: 'Sarah Chen', rating: 5, comment: 'Slack has completely transformed our team collaboration! The integrations are incredible and it makes remote work feel seamless.', date: '2024-01-15' },
+      { id: '2', user: 'Mike Johnson', rating: 4, comment: 'The best communication tool we\'ve used. Threading and search features are game-changers for large teams.', date: '2024-01-10' }
     ],
-    features: ['Real-time messaging', 'File sharing', 'App integrations', 'Video calls'],
+    features: ['Real-time messaging & threading', 'Voice & video calls', '2000+ app integrations', 'Advanced search & AI', 'Workflow automation', 'Screen sharing'],
     accessStatus: 'available',
     popularity: 'high',
     dateAdded: '2023-01-15',
-    tags: ['communication', 'collaboration', 'essential']
+    tags: ['communication', 'collaboration', 'essential', 'productivity']
   },
   {
     id: '2',
     name: 'GitHub',
-    description: 'Code repository and version control system',
-    longDescription: 'GitHub is the world\'s leading software development platform. It provides Git repository hosting, code review, project management, and CI/CD capabilities for development teams.',
+    description: 'The world\'s leading development platform that empowers teams to build amazing software together',
+    longDescription: 'GitHub is the ultimate platform for software development, trusted by millions of developers worldwide. It combines powerful Git version control with collaborative features like pull requests, code reviews, issue tracking, and project management. With GitHub Actions for CI/CD, GitHub Copilot for AI-powered coding assistance, and seamless integrations with popular development tools, GitHub accelerates the entire software development lifecycle.',
     logo: '🐙',
     category: 'Development',
     department: ['Engineering'],
     rating: 4.9,
     usageCount: 1500,
     reviews: [
-      { id: '3', user: 'Alex Kumar', rating: 5, comment: 'Essential for our development workflow', date: '2024-01-20' },
-      { id: '4', user: 'Emily Rodriguez', rating: 5, comment: 'Perfect for code collaboration and reviews', date: '2024-01-18' }
+      { id: '3', user: 'Alex Kumar', rating: 5, comment: 'GitHub has revolutionized our development process. The collaboration features are outstanding and it\'s become essential for our team.', date: '2024-01-20' },
+      { id: '4', user: 'Emily Rodriguez', rating: 5, comment: 'The code review process is seamless, and GitHub Actions has automated so much of our workflow. Absolutely love it!', date: '2024-01-18' }
     ],
-    features: ['Git repositories', 'Code review', 'Issue tracking', 'CI/CD pipelines'],
+    features: ['Git repository hosting', 'Pull requests & code reviews', 'Issue & project tracking', 'GitHub Actions CI/CD', 'GitHub Copilot AI', 'Team collaboration tools'],
     accessStatus: 'available',
     popularity: 'high',
     dateAdded: '2022-06-01',
-    tags: ['development', 'version-control', 'essential']
+    tags: ['development', 'version-control', 'essential', 'collaboration']
   },
   {
     id: '3',

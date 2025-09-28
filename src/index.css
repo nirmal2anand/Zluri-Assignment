@@ -1,9 +1,9 @@
-/* Zluri Employee App Catalog Design System
-Based on Zluri Brand Guidelines v2 - All colors in HSL format
-Primary: Red, Lime, Cyan | Secondary: 40% tints | Neutrals: Grays
-Typography: Sora (headlines) + Lexend (body) */
+/* Zluri App Hub - Dark Theme Design System
+Futuristic Dark UI with Neon Accents and Cyberpunk Aesthetics
+Primary: Electric Blue, Neon Green, Plasma Purple | Accents: Hot Pink, Orange
+Typography: Inter (modern) + JetBrains Mono (code/tech) */
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,128 +11,126 @@ Typography: Sora (headlines) + Lexend (body) */
 
 @layer base {
   :root {
-    /* Brand Colors - Zluri Primary Palette */
-    --zluri-red: 0 66% 67%;           /* #FF5757 */
-    --zluri-lime: 76 100% 67%;        /* #D3FF57 */
-    --zluri-cyan: 195 100% 67%;       /* #57E1FF */
+    /* Zluri Dark Theme - Cyberpunk Color Palette */
+    --neon-blue: 200 100% 50%;        /* #00BFFF */
+    --neon-green: 120 100% 50%;       /* #00FF00 */
+    --plasma-purple: 280 100% 70%;    /* #B866FF */
+    --hot-pink: 320 100% 60%;         /* #FF1493 */
+    --electric-orange: 25 100% 60%;   /* #FF6600 */
+    --cyber-cyan: 180 100% 50%;       /* #00FFFF */
     
-    /* Brand Colors - Secondary Tints (~40% opacity) */
-    --zluri-red-light: 0 66% 87%;     /* #FFBCBC */
-    --zluri-lime-light: 76 100% 87%;  /* #EDFFBC */
-    --zluri-cyan-light: 195 100% 87%; /* #BCF3FF */
+    /* Dark Theme Base Colors */
+    --space-black: 220 20% 5%;        /* #0A0B0F */
+    --void-dark: 220 25% 8%;          /* #0F1117 */
+    --cosmic-gray: 220 15% 15%;       /* #1A1D29 */
+    --nebula-gray: 220 12% 25%;       /* #2D3142 */
+    --starlight: 220 10% 65%;         /* #8B95A8 */
+    --cosmic-white: 220 8% 85%;       /* #D1D6E3 */
     
-    /* Brand Neutrals */
-    --zluri-black: 0 0% 13%;          /* #222222 */
-    --zluri-dark-gray: 0 0% 33%;      /* #555555 */
-    --zluri-mid-gray: 0 0% 52%;       /* #848484 */
-    --zluri-off-white: 0 0% 98%;      /* #F9F9F9 */
-    --zluri-white: 0 0% 100%;         /* #FFFFFF */
+    /* System Colors (Dark Theme) */
+    --background: var(--space-black);
+    --foreground: var(--cosmic-white);
     
-    /* System Colors (Semantic Tokens) */
-    --background: var(--zluri-white);
-    --foreground: var(--zluri-black);
+    --card: var(--void-dark);
+    --card-foreground: var(--cosmic-white);
     
-    --card: var(--zluri-white);
-    --card-foreground: var(--zluri-black);
+    --popover: var(--void-dark);
+    --popover-foreground: var(--cosmic-white);
     
-    --popover: var(--zluri-white);
-    --popover-foreground: var(--zluri-black);
+    --primary: var(--neon-blue);
+    --primary-foreground: var(--space-black);
     
-    --primary: var(--zluri-red);
-    --primary-foreground: var(--zluri-white);
+    --secondary: var(--cosmic-gray);
+    --secondary-foreground: var(--cosmic-white);
     
-    --secondary: var(--zluri-off-white);
-    --secondary-foreground: var(--zluri-black);
+    --muted: var(--cosmic-gray);
+    --muted-foreground: var(--starlight);
     
-    --muted: var(--zluri-off-white);
-    --muted-foreground: var(--zluri-mid-gray);
+    --accent: var(--neon-green);
+    --accent-foreground: var(--space-black);
     
-    --accent: var(--zluri-lime-light);
-    --accent-foreground: var(--zluri-black);
+    --destructive: var(--hot-pink);
+    --destructive-foreground: var(--cosmic-white);
     
-    --destructive: var(--zluri-red);
-    --destructive-foreground: var(--zluri-white);
-    
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: var(--zluri-red);
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: var(--neon-blue);
     
     /* Custom Design Tokens */
-    --success: var(--zluri-lime);
-    --success-foreground: var(--zluri-black);
-    --info: var(--zluri-cyan);
-    --info-foreground: var(--zluri-black);
+    --success: var(--neon-green);
+    --success-foreground: var(--space-black);
+    --info: var(--cyber-cyan);
+    --info-foreground: var(--space-black);
+    --warning: var(--electric-orange);
+    --warning-foreground: var(--space-black);
     
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--zluri-red)), hsl(var(--zluri-lime)));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--zluri-off-white)), hsl(var(--zluri-white)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--zluri-red-light)), hsl(var(--zluri-cyan-light)));
+    /* Cyberpunk Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-green)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--plasma-purple)), hsl(var(--hot-pink)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--electric-orange)), hsl(var(--cyber-cyan)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--neon-blue) / 0.2), hsl(var(--plasma-purple) / 0.2));
     
-    /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(var(--zluri-red) / 0.1);
-    --shadow-medium: 0 8px 30px hsl(var(--zluri-black) / 0.08);
-    --shadow-strong: 0 16px 40px hsl(var(--zluri-black) / 0.15);
+    /* Neon Glow Shadows */
+    --shadow-soft: 0 4px 20px hsl(var(--neon-blue) / 0.1);
+    --shadow-medium: 0 8px 30px hsl(var(--neon-blue) / 0.15);
+    --shadow-strong: 0 16px 40px hsl(var(--neon-blue) / 0.2);
+    --shadow-neon: 0 0 30px hsl(var(--neon-blue) / 0.4);
     
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-neon: all 0.2s ease-in-out;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: var(--void-dark);
+    --sidebar-foreground: var(--cosmic-white);
+    --sidebar-primary: var(--neon-blue);
+    --sidebar-primary-foreground: var(--space-black);
+    --sidebar-accent: var(--cosmic-gray);
+    --sidebar-accent-foreground: var(--cosmic-white);
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: var(--neon-blue);
   }
 
   .dark {
-    --background: var(--zluri-black);
-    --foreground: var(--zluri-white);
+    /* Dark theme is default, so this matches the root */
+    --background: var(--space-black);
+    --foreground: var(--cosmic-white);
     
-    --card: var(--zluri-dark-gray);
-    --card-foreground: var(--zluri-white);
+    --card: var(--void-dark);
+    --card-foreground: var(--cosmic-white);
     
-    --popover: var(--zluri-dark-gray);
-    --popover-foreground: var(--zluri-white);
+    --popover: var(--void-dark);
+    --popover-foreground: var(--cosmic-white);
     
-    --primary: var(--zluri-red);
-    --primary-foreground: var(--zluri-white);
+    --primary: var(--neon-blue);
+    --primary-foreground: var(--space-black);
     
-    --secondary: var(--zluri-dark-gray);
-    --secondary-foreground: var(--zluri-white);
+    --secondary: var(--cosmic-gray);
+    --secondary-foreground: var(--cosmic-white);
     
-    --muted: var(--zluri-dark-gray);
-    --muted-foreground: var(--zluri-mid-gray);
+    --muted: var(--cosmic-gray);
+    --muted-foreground: var(--starlight);
     
-    --accent: var(--zluri-lime-light);
-    --accent-foreground: var(--zluri-black);
+    --accent: var(--neon-green);
+    --accent-foreground: var(--space-black);
     
-    --destructive: var(--zluri-red);
-    --destructive-foreground: var(--zluri-white);
+    --destructive: var(--hot-pink);
+    --destructive-foreground: var(--cosmic-white);
     
-    --border: var(--zluri-mid-gray);
-    --input: var(--zluri-dark-gray);
-    --ring: var(--zluri-red);
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: var(--neon-blue);
     
-    --sidebar-background: var(--zluri-black);
-    --sidebar-foreground: var(--zluri-white);
-    --sidebar-primary: var(--zluri-red);
-    --sidebar-primary-foreground: var(--zluri-white);
-    --sidebar-accent: var(--zluri-dark-gray);
-    --sidebar-accent-foreground: var(--zluri-white);
-    --sidebar-border: var(--zluri-mid-gray);
-    --sidebar-ring: var(--zluri-red);
+    --sidebar-background: var(--void-dark);
+    --sidebar-foreground: var(--cosmic-white);
+    --sidebar-primary: var(--neon-blue);
+    --sidebar-primary-foreground: var(--space-black);
+    --sidebar-accent: var(--cosmic-gray);
+    --sidebar-accent-foreground: var(--cosmic-white);
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: var(--neon-blue);
   }
 }
 
@@ -143,6 +141,10 @@ Typography: Sora (headlines) + Lexend (body) */
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(var(--neon-blue) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--plasma-purple) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, hsl(var(--neon-green) / 0.05) 0%, transparent 50%);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -152,19 +154,27 @@ Typography: Sora (headlines) + Lexend (body) */
 
 @layer utilities {
   .font-heading {
-    font-family: 'Sora', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
   
   .font-body {
-    font-family: 'Lexend', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
   }
   
   .gradient-primary {
     background: var(--gradient-primary);
   }
   
-  .gradient-subtle {
-    background: var(--gradient-subtle);
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
   }
   
   .gradient-hero {
@@ -183,11 +193,169 @@ Typography: Sora (headlines) + Lexend (body) */
     box-shadow: var(--shadow-strong);
   }
   
+  .shadow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+  
   .transition-smooth {
     transition: var(--transition-smooth);
   }
   
   .transition-bounce {
     transition: var(--transition-bounce);
+  }
+  
+  .transition-neon {
+    transition: var(--transition-neon);
+  }
+  
+  /* Cyberpunk animations */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-neon-pulse {
+    animation: neonPulse 2s ease-in-out infinite;
+  }
+  
+  .animate-matrix {
+    animation: matrix 20s linear infinite;
+  }
+  
+  /* Neon effects */
+  .neon-glow {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-blue) / 0.5),
+      0 0 10px hsl(var(--neon-blue) / 0.3),
+      0 0 15px hsl(var(--neon-blue) / 0.2);
+  }
+  
+  .neon-glow-green {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-green) / 0.5),
+      0 0 10px hsl(var(--neon-green) / 0.3),
+      0 0 15px hsl(var(--neon-green) / 0.2);
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 
+      0 0 5px hsl(var(--plasma-purple) / 0.5),
+      0 0 10px hsl(var(--plasma-purple) / 0.3),
+      0 0 15px hsl(var(--plasma-purple) / 0.2);
+  }
+  
+  /* Custom hover effects */
+  .hover-lift {
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  
+  .hover-neon {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .hover-neon:hover {
+    box-shadow: 0 0 20px hsl(var(--neon-blue) / 0.6);
+    transform: scale(1.02);
+  }
+  
+  /* Gradient text utilities */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-green)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--plasma-purple)), hsl(var(--hot-pink)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--electric-orange)), hsl(var(--cyber-cyan)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glass morphism effects */
+  .glass {
+    background: rgba(0, 191, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 191, 255, 0.1);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 191, 255, 0.1);
+  }
+  
+  /* Cyberpunk borders */
+  .border-neon {
+    border: 1px solid hsl(var(--neon-blue) / 0.3);
+    box-shadow: 0 0 10px hsl(var(--neon-blue) / 0.1);
+  }
+  
+  .border-neon-green {
+    border: 1px solid hsl(var(--neon-green) / 0.3);
+    box-shadow: 0 0 10px hsl(var(--neon-green) / 0.1);
+  }
+  
+  .border-neon-purple {
+    border: 1px solid hsl(var(--plasma-purple) / 0.3);
+    box-shadow: 0 0 10px hsl(var(--plasma-purple) / 0.1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--neon-blue) / 0.5);
+  }
+  to {
+    box-shadow: 0 0 30px hsl(var(--neon-blue) / 0.8);
+  }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px hsl(var(--neon-blue) / 0.8);
+  }
+  50% {
+    opacity: 0.8;
+    text-shadow: 0 0 20px hsl(var(--neon-blue) / 1);
+  }
+}
+
+@keyframes matrix {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
   }
 }

@@ -64,45 +64,77 @@ export default function Dashboard() {
       />
       
       <main className="container mx-auto px-6 py-8">
-        {/* Welcome Section */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-heading font-bold mb-2">Welcome back!</h1>
-          <p className="text-muted-foreground">
-            Manage your applications and track your access requests.
-          </p>
+        {/* Neural Welcome Interface */}
+        <div className="mb-10">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-5xl font-heading font-bold mb-3 text-gradient-primary font-mono animate-neon-pulse">
+                NEURAL_HUB.ACTIVE
+              </h1>
+              <p className="text-lg text-starlight font-mono">
+                <span className="text-cyber-cyan">&gt;</span> Advanced neural interface initialized. Ready for cyber operations.
+              </p>
+            </div>
+            <div className="hidden md:block">
+              <div className="w-24 h-24 bg-gradient-to-br from-neon-blue/20 to-plasma-purple/20 rounded-2xl flex items-center justify-center text-4xl shadow-neon neon-glow animate-float">
+                🧠
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">My Apps</CardTitle>
-              <div className="text-2xl font-bold">{myApps.length}</div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-muted-foreground">Active applications</p>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Pending Requests</CardTitle>
-              <div className="text-2xl font-bold">
-                {mockRequests.filter(r => r.status === 'pending').length}
+        {/* Neural Stats Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <Card className="group border-neon-green bg-gradient-to-br from-void-dark to-cosmic-gray/50 hover:from-void-dark hover:to-cosmic-gray hover:shadow-neon transition-all duration-300">
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between">
+                <div className="w-14 h-14 bg-gradient-to-r from-neon-green to-cyber-cyan rounded-xl flex items-center justify-center text-2xl shadow-lg neon-glow-green">
+                  ⚡
+                </div>
+                <div className="text-right">
+                  <div className="text-4xl font-bold text-neon-green font-mono neon-glow-green">{myApps.length}</div>
+                  <CardTitle className="text-sm font-semibold text-cosmic-white font-mono">ACTIVE_MODULES</CardTitle>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-xs text-muted-foreground">Awaiting approval</p>
+              <p className="text-sm text-starlight font-medium font-mono">Neural applications online</p>
             </CardContent>
           </Card>
           
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Department</CardTitle>
-              <div className="text-2xl font-bold">{userDepartment}</div>
+          <Card className="group border-neon bg-gradient-to-br from-void-dark to-cosmic-gray/50 hover:from-void-dark hover:to-cosmic-gray hover:shadow-neon transition-all duration-300">
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between">
+                <div className="w-14 h-14 bg-gradient-to-r from-neon-blue to-plasma-purple rounded-xl flex items-center justify-center text-2xl shadow-lg neon-glow">
+                  ⏳
+                </div>
+                <div className="text-right">
+                  <div className="text-4xl font-bold text-neon-blue font-mono neon-glow">
+                    {mockRequests.filter(r => r.status === 'pending').length}
+                  </div>
+                  <CardTitle className="text-sm font-semibold text-cosmic-white font-mono">QUEUE_PENDING</CardTitle>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <p className="text-xs text-muted-foreground">Your team</p>
+              <p className="text-sm text-starlight font-medium font-mono">Awaiting neural approval</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="group border-neon-purple bg-gradient-to-br from-void-dark to-cosmic-gray/50 hover:from-void-dark hover:to-cosmic-gray hover:shadow-neon transition-all duration-300">
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between">
+                <div className="w-14 h-14 bg-gradient-to-r from-plasma-purple to-hot-pink rounded-xl flex items-center justify-center text-2xl shadow-lg neon-glow-purple">
+                  🏢
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-plasma-purple font-mono">{userDepartment.toUpperCase()}</div>
+                  <CardTitle className="text-sm font-semibold text-cosmic-white font-mono">NEURAL_NODE</CardTitle>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-starlight font-medium font-mono">Network affiliation</p>
             </CardContent>
           </Card>
         </div>

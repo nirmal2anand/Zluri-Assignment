@@ -149,27 +149,49 @@ export default function Catalog() {
 
           {/* Main Content */}
           <div className="flex-1">
-            {/* Results Header */}
-            <div className="mb-6">
-              <h2 className="text-2xl font-heading font-bold mb-2">
-                Available Applications
-              </h2>
-              <p className="text-muted-foreground">
-                Showing {filteredApps.length} of {mockApps.length} applications
-                {searchTerm && (
-                  <span className="ml-1">for "{searchTerm}"</span>
-                )}
-              </p>
+            {/* Neural Results Interface */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h2 className="text-4xl font-heading font-bold mb-3 text-gradient-primary font-mono animate-neon-pulse">
+                    NEURAL_APPS.CATALOG
+                  </h2>
+                  <p className="text-starlight text-lg font-mono">
+                    <span className="text-cyber-cyan">&gt;</span> Advanced application matrix detected
+                  </p>
+                </div>
+                <div className="text-right">
+                  <div className="text-3xl font-bold text-neon-green font-mono neon-glow-green">{filteredApps.length}</div>
+                  <div className="text-sm text-starlight font-mono">of {mockApps.length} modules</div>
+                </div>
+              </div>
+              
+              {searchTerm && (
+                <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-neon-blue/10 to-plasma-purple/10 rounded-lg border border-neon glass">
+                  <span className="text-sm font-medium text-cyber-cyan font-mono">NEURAL_SEARCH:</span>
+                  <span className="px-4 py-2 bg-gradient-to-r from-neon-blue to-plasma-purple text-cosmic-white rounded-lg text-sm font-bold font-mono neon-glow">
+                    "{searchTerm}"
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* Apps Grid/List */}
+            {/* Neural App Matrix */}
             {filteredApps.length === 0 ? (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-heading font-semibold mb-2">No apps found</h3>
-                <p className="text-muted-foreground">
-                  Try adjusting your search or filters to find what you're looking for.
+              <div className="text-center py-16">
+                <div className="text-8xl mb-6 animate-float">⚠️</div>
+                <h3 className="text-3xl font-heading font-bold mb-4 text-gradient-secondary font-mono">NEURAL_SCAN_FAILED</h3>
+                <p className="text-starlight text-lg max-w-md mx-auto mb-8 font-mono">
+                  No applications detected in the current neural network. Try adjusting your search parameters or reset the filter matrix.
                 </p>
+                <Button 
+                  onClick={handleClearFilters}
+                  variant="default"
+                  className="bg-gradient-to-r from-hot-pink to-electric-orange text-cosmic-white hover:from-hot-pink/90 hover:to-electric-orange/90 rounded-lg px-8 py-3 font-mono font-bold shadow-neon hover:shadow-neon"
+                >
+                  <Zap className="h-4 w-4 mr-2" />
+                  RESET_MATRIX
+                </Button>
               </div>
             ) : (
               <div className={
